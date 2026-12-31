@@ -1,0 +1,60 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    name: Build, Sign & Release Android APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build and sign Release APK
+        run: bash scripts/build-signed-apk.sh
+
+      - name: Upload Signed Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: A3EYN-Media-Studio-Android-APK
+          path: dist/A3EYN-Media-Studio-v1.0.0.apk
+          if-no-files-found: error
+
+      - name: Publish Signed APK to GitHub Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG_NAME="${GITHUB_REF_NAME}"
+          if [[ ! "${TAG_NAME}" =~ ^v[0-9] ]]; then
+            TAG_NAME="v1.0.0"
+          fi
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            gh release upload "${TAG_NAME}" dist/A3EYN-Media-Studio-v1.0.0.apk --clobber
+          else
+            gh release create "${TAG_NAME}" dist/A3EYN-Media-Studio-v1.0.0.apk \
+              --title "A3EYN Media Studio ${TAG_NAME} — تطبيق الأندرويد (APK)" \
+              --notes "نسخة أندرويد رسمية موقّعة وجاهزة للتثبيت المباشر لضغط الفيديوهات والصور بدون فقدان الدقة البصرية (مخصصة لبرامج المونتاج Premiere / DaVinci / CapCut وأدوات الذكاء الاصطناعي مثل Google Flow). تعمل 100% محلياً داخل الجهاز بدون إنترنت."
+          fi

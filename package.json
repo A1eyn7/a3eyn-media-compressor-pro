@@ -1,0 +1,42 @@
+{
+  "name": "a3eyn-media-compressor-pro",
+  "version": "1.0.0",
+  "description": "Visually lossless video and image compressor for Android, iPadOS, and Web — optimized for Premiere, DaVinci, CapCut, LumaFusion, and Google Flow.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:web": "node scripts/prepare-assets.js",
+    "build:icons": "node scripts/generate-android-icons.js",
+    "check": "node --check server.js && node --check public/app.js",
+    "mobile:sync": "node scripts/prepare-assets.js && npx cap sync",
+    "mobile:android": "node scripts/prepare-assets.js && npx cap sync android && node scripts/generate-android-icons.js",
+    "mobile:ios": "node scripts/prepare-assets.js && (npx cap add ios || npx cap sync ios)"
+  },
+  "trustedDependencies": [
+    "ffmpeg-static",
+    "ffprobe-static",
+    "sharp"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.2.4",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/filesystem": "6.0.2",
+    "@capacitor/share": "6.0.2",
+    "@ffmpeg/core": "^0.12.6",
+    "@ffmpeg/ffmpeg": "^0.12.10",
+    "@ffmpeg/util": "^0.12.1",
+    "archiver": "^7.0.1",
+    "express": "^4.21.2",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.33.5"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

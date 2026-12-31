@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>A3EYN Media Studio — ضغط الفيديو والصور بدون فقدان الدقة للمونتاج و Google Flow</title>
+  <meta name="description" content="برنامج ضغط حجم الفيديوهات والصور بدون فقدان الدقة البصرية، مخصص لبرامج المونتاج الاحترافية (Premiere, DaVinci, CapCut, LumaFusion) وأدوات الذكاء الاصطناعي مثل Google Flow على الويب والآيباد والأندرويد." />
+  <meta name="theme-color" content="#14243D" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="A3EYN ضغط" />
+
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Bar -->
+    <header class="topbar" id="studio-header">
+      <div class="brand-group">
+        <img src="/icons/icon-192.png" alt="شعار ستوديو ضغط الميديا" class="brand-icon" width="44" height="44" />
+        <div class="brand-copy">
+          <div class="brand-row">
+            <span class="brand-mark" dir="ltr">@a3eyn</span>
+            <span class="brand-divider">•</span>
+            <span class="brand-sub">ستوديو الميديا الاحترافي</span>
+          </div>
+          <h1 class="app-title">ضغط الفيديو والصور بدون فقدان الدقة</h1>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="device-tags" aria-label="المنصات المدعومة">
+          <span class="device-tag">ويب</span>
+          <span class="device-tag">iPadOS</span>
+          <span class="device-tag">Android</span>
+        </div>
+        <button type="button" id="btn-install-app" class="btn-secondary btn-install">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 3v12m0 0 4-4m-4 4-4-4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>تثبيت على الآيباد والأندرويد</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Studio Workbench -->
+    <main class="workbench" id="main-workbench">
+      <!-- Right Panel (RTL Primary): Workflow Presets & Precision Controls -->
+      <aside class="control-panel" aria-label="إعدادات الضغط والجودة">
+        <section class="panel-section">
+          <div class="section-head">
+            <h2 class="section-title">وضع الاستخدام المستهدف</h2>
+            <span class="gold-seal">حفظ الأبعاد 100%</span>
+          </div>
+
+          <div class="preset-list" role="radiogroup" aria-label="أوضاع الضغط الذكية">
+            <button type="button" id="preset-ai-flow" class="preset-card active" data-preset="ai-flow" role="radio" aria-checked="true">
+              <div class="preset-header">
+                <span class="preset-name">Google Flow والذكاء الاصطناعي</span>
+                <span class="preset-tag">موصى به</span>
+              </div>
+              <p class="preset-desc">تثبيت الفضاء اللوني sRGB / BT.709 بدون تصغير الأبعاد، وصيغة MP4 H.264 / 4:4:4 متوافقة فوراً بدون تشويش بكسلات.</p>
+              <div class="preset-specs" dir="ltr">
+                <span>CRF 18</span>
+                <span>•</span>
+                <span>4:4:4 sRGB</span>
+                <span>•</span>
+                <span>-55% ~ -80%</span>
+              </div>
+            </button>
+
+            <button type="button" id="preset-nle-edit" class="preset-card" data-preset="nle-edit" role="radio" aria-checked="false">
+              <div class="preset-header">
+                <span class="preset-name">برامج المونتاج (Premiere / DaVinci / CapCut)</span>
+                <span class="preset-tag tag-gold">سلاسة تايملاين</span>
+              </div>
+              <p class="preset-desc">ترميز Short-GOP بدون B-Frames لتمرير التايملاين بسلاسة فورية على الكمبيوتر والآيباد (LumaFusion) مع حفظ الشفافية والصوت 48kHz.</p>
+              <div class="preset-specs" dir="ltr">
+                <span>CRF 16</span>
+                <span>•</span>
+                <span>FastDecode</span>
+                <span>•</span>
+                <span>48kHz Audio</span>
+              </div>
+            </button>
+
+            <button type="button" id="preset-smart-max" class="preset-card" data-preset="smart-max" role="radio" aria-checked="false">
+              <div class="preset-header">
+                <span class="preset-name">أقصى تقليل ذكي للحجم</span>
+                <span class="preset-tag tag-silver">نقل سريع</span>
+              </div>
+              <p class="preset-desc">تقليص حجم الملفات الثقيلة إلى أقصى حد ممكن للإرسال السريع مع بقاء كامل وضوح التفاصيل والأبعاد الأصلية.</p>
+              <div class="preset-specs" dir="ltr">
+                <span>CRF 22</span>
+                <span>•</span>
+                <span>Smart VBR</span>
+                <span>•</span>
+                <span>-70% ~ -88%</span>
+              </div>
+            </button>
+
+            <button type="button" id="preset-true-lossless" class="preset-card" data-preset="true-lossless" role="radio" aria-checked="false">
+              <div class="preset-header">
+                <span class="preset-name">أرشيف ماستر خام (Lossless 100%)</span>
+                <span class="preset-tag tag-silver">ماستر</span>
+              </div>
+              <p class="preset-desc">ضغط رياضي بدون فقدان بت واحد للصور (PNG/WebP Lossless) وماستر فيديو فائق الكثافة (CRF 12) للأرشفة النهائية.</p>
+              <div class="preset-specs" dir="ltr">
+                <span>CRF 12</span>
+                <span>•</span>
+                <span>Bit-Exact PNG</span>
+                <span>•</span>
+                <span>320kbps</span>
+              </div>
+            </button>
+          </div>
+        </section>
+
+        <!-- Fine-Tuning Controls -->
+        <section class="panel-section fine-controls">
+          <button type="button" id="btn-toggle-advanced" class="advanced-toggle" aria-expanded="true" aria-controls="advanced-drawer">
+            <span>خيارات الضبط الدقيق</span>
+            <svg class="chevron-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div id="advanced-drawer" class="advanced-body">
+            <div class="field-group">
+              <label for="select-resolution" class="field-label">دقة الأبعاد (Resolution)</label>
+              <select id="select-resolution" class="studio-select">
+                <option value="0" selected>الحفاظ على الدقة الأصلية 100% (بدون تصغير)</option>
+                <option value="3840">سقف 4K Ultra HD (3840px)</option>
+                <option value="2560">سقف 2K QHD (2560px)</option>
+                <option value="1920">سقف Full HD (1920px)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="select-image-format" class="field-label">صيغة إخراج الصور</label>
+              <select id="select-image-format" class="studio-select">
+                <option value="auto" selected>تلقائي ذكي (يحفظ الشفافية ويتوافق مع Flow)</option>
+                <option value="jpg">JPEG احترافي (4:4:4 Full Chroma sRGB)</option>
+                <option value="png">PNG-24/32 (بدون فقدان نهائياً + شفافية)</option>
+                <option value="webp">WebP ستوديو (أصغر حجم بنفس الحدة)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="select-engine-mode" class="field-label">محرك المعالجة</label>
+              <select id="select-engine-mode" class="studio-select">
+                <option value="auto" selected>تلقائي هجين (سرعة السيرفر + محلي للملفات الضخمة)</option>
+                <option value="local">محلي على جهازك 100% (أوفلاين وخصوصية تامة بدون رفع)</option>
+              </select>
+            </div>
+
+            <label class="checkbox-row" for="check-mute-audio">
+              <input type="checkbox" id="check-mute-audio" />
+              <span class="checkbox-copy">
+                <strong>حذف مسار الصوت من الفيديو</strong>
+                <small>مثالي عند رفع فيديو مرجعي صامت إلى Google Flow لتوفير حجم إضافي</small>
+              </span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Primary Action Button -->
+        <div class="panel-cta-wrap">
+          <button type="button" id="btn-compress-all" class="btn-primary btn-block" disabled>
+            <span>ابدأ الضغط بدون فقدان الدقة</span>
+            <span id="queue-count-badge" class="btn-counter" hidden>0</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Left Stage: Dropzone, Live Telemetry & Media Queue -->
+      <section class="stage-panel" aria-label="منطقة الملفات والمعاينة">
+        <!-- Tactile Drop & Pick Zone -->
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="اسحب الفيديوهات والصور هنا أو اضغط للاختيار من الاستوديو والملفات">
+          <input
+            type="file"
+            id="file-input"
+            class="sr-only"
+            multiple
+            accept="video/*,image/*,.mp4,.mov,.webm,.mkv,.m4v,.png,.jpg,.jpeg,.webp,.bmp,.avif"
+          />
+
+          <div class="dropzone-visual" aria-hidden="true">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <rect x="2.5" y="4" width="19" height="16" rx="3" />
+              <circle cx="8.5" cy="9.5" r="1.75" />
+              <path d="m21.5 15-4.8-4.5a1.5 1.5 0 0 0-2.1.05L6.5 19.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <h2 class="dropzone-title">اسحب الفيديوهات والصور هنا أو اضغط للاختيار</h2>
+          <p class="dropzone-subtitle">
+            يدعم ألبوم الكاميرا وتطبيق الملفات في <strong>iPad</strong> و <strong>Android</strong> والكمبيوتر —
+            <span dir="ltr">MP4, MOV, WebM, MKV, PNG, JPG, WebP</span>
+          </p>
+
+          <div class="dropzone-buttons">
+            <span class="btn-pick-main">اختيار فيديوهات أو صور</span>
+          </div>
+        </div>
+
+        <!-- Instant Real Reference Test Strip -->
+        <div class="sample-bar" id="sample-bar">
+          <div class="sample-info">
+            <span class="sample-label">تريد تفحص جودة الضغط والمقارنة البصرية فوراً؟</span>
+          </div>
+          <div class="sample-actions">
+            <button type="button" id="btn-demo-image" class="btn-ghost">
+              <span>تجربة صورة عدسة وألوان 4K</span>
+            </button>
+            <button type="button" id="btn-demo-video" class="btn-ghost">
+              <span>تجربة فيديو مرجعي عالي البت ريت</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Savings Summary & Batch Toolbar (Visible once files exist) -->
+        <div id="batch-summary-bar" class="batch-bar" hidden>
+          <div class="summary-metrics">
+            <div class="metric-item">
+              <span class="metric-label">الملفات</span>
+              <strong id="metric-files-count" class="metric-val" dir="ltr">0</strong>
+            </div>
+            <div class="metric-sep"></div>
+            <div class="metric-item">
+              <span class="metric-label">الحجم قبل ← بعد</span>
+              <strong id="metric-size-change" class="metric-val" dir="ltr">0 MB</strong>
+            </div>
+            <div class="metric-sep"></div>
+            <div class="metric-item">
+              <span class="metric-label">المساحة الموفَّرة</span>
+              <strong id="metric-total-saved" class="metric-val accent-gold" dir="ltr">0%</strong>
+            </div>
+          </div>
+
+          <div class="batch-actions">
+            <button type="button" id="btn-download-all" class="btn-secondary" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span id="download-all-label">تحميل الكل (ZIP)</span>
+            </button>
+            <button type="button" id="btn-clear-queue" class="btn-danger-subtle">مسح القائمة</button>
+          </div>
+        </div>
+
+        <!-- Active Media Items Queue -->
+        <div id="media-queue" class="media-queue" aria-live="polite"></div>
+
+        <!-- Technical Workflow Assurance Strip (Shows when queue is empty) -->
+        <div id="workflow-assurance" class="assurance-strip">
+          <div class="assurance-item">
+            <strong class="assurance-head">جاهزية تامة لـ Google Flow</strong>
+            <p>توحيد الألوان إلى sRGB / BT.709 بدون تصغير البكسلات يمنع بهتان الألوان وتشوه حواف العناصر عند التوليد بالذكاء الاصطناعي.</p>
+          </div>
+          <div class="assurance-item">
+            <strong class="assurance-head">مونتاج سريع بدون تهنيج</strong>
+            <p>إلغاء إطارات B-Frames وضبط Short-GOP يخفف الضغط عن المعالج في Premiere و DaVinci و LumaFusion على الآيباد.</p>
+          </div>
+          <div class="assurance-item">
+            <strong class="assurance-head">يعمل أونلاين وأوفلاين</strong>
+            <p>محرك مزدوج يجمع سرعة المعالجة السحابية مع معالجة محلية مباشرة داخل جهازك للملفات الضخمة أو بدون اتصال إنترنت.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Interactive Before / After Optical Quality Inspector Modal -->
+  <div id="compare-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+    <div class="modal-dialog modal-compare">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="compare-modal-title" class="modal-title">فحص الدقة البصري (قبل / بعد الضغط)</h2>
+          <p id="compare-meta-line" class="modal-subtitle" dir="ltr"></p>
+        </div>
+        <div class="modal-controls">
+          <div class="zoom-group" role="group" aria-label="مستوى التكبير">
+            <button type="button" id="btn-zoom-1x" class="zoom-btn active">100%</button>
+            <button type="button" id="btn-zoom-2x" class="zoom-btn">تكبير البكسلات 200%</button>
+          </div>
+          <button type="button" id="btn-close-compare" class="btn-icon-close" aria-label="إغلاق المعاينة">✕</button>
+        </div>
+      </div>
+
+      <div class="compare-stage-wrap">
+        <div id="compare-viewport" class="compare-viewport" dir="ltr">
+          <!-- Layer 1 (Base): Compressed Output -->
+          <div id="compare-after-layer" class="compare-layer layer-after"></div>
+          <!-- Layer 2 (Clipped Overlay): Original Source -->
+          <div id="compare-before-layer" class="compare-layer layer-before"></div>
+
+          <!-- Labels -->
+          <span class="compare-badge badge-original">الأصلي (قبل الضغط)</span>
+          <span class="compare-badge badge-compressed">بعد الضغط الذكي</span>
+
+          <!-- Interactive Touch & Pencil Split Handle -->
+          <div id="compare-divider" class="compare-divider" style="left: 50%;">
+            <div class="divider-line"></div>
+            <div class="divider-knob" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="m9 18-6-6 6-6M15 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="compare-footer">
+        <div id="video-sync-controls" class="video-sync-controls" hidden>
+          <button type="button" id="btn-compare-play" class="btn-secondary">تشغيل / إيقاف متزامن</button>
+          <span class="sync-hint">حرك الخط البرتقالي بالماوس أو بإصبعك أو بقلم Apple Pencil لمقارنة الفريمات جنباً إلى جنب</span>
+        </div>
+        <div id="image-sync-hint" class="sync-hint">
+          اسحب المؤشر البرتقالي يميناً ويساراً — تطابق تام بالأبعاد والحدة اللونية بدون تكسير بكسلات.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install on iPad / Android / Native APK Guide Modal -->
+  <div id="install-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="modal-dialog modal-install">
+      <div class="modal-header">
+        <h2 id="install-modal-title" class="modal-title">تثبيت التطبيق على الأندرويد والآيباد</h2>
+        <button type="button" id="btn-close-install" class="btn-icon-close" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="install-body">
+        <div id="native-prompt-box" class="install-highlight" hidden>
+          <p>متصفحك يدعم التثبيت المباشر كتطبيق مستقل بكامل الشاشة ويعمل حتى بدون إنترنت:</p>
+          <button type="button" id="btn-trigger-pwa-install" class="btn-primary">تثبيت التطبيق الآن بكبسة زر</button>
+        </div>
+
+        <div class="install-platforms">
+          <div class="platform-box">
+            <h3>على جهاز الآيباد (iPadOS)</h3>
+            <ol class="install-steps">
+              <li>افتح رابط التطبيق في متصفح <strong>Safari</strong> على الآيباد.</li>
+              <li>اضغط أيقونة <strong>المشاركة (Share)</strong> أعلى الشاشة بجانب شريط العنوان.</li>
+              <li>اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</li>
+              <li>يظهر التطبيق بأيقونته الرسمية بملء الشاشة ويدعم Split View ومشاركة الملفات مباشرة إلى LumaFusion و CapCut و Google Flow.</li>
+            </ol>
+          </div>
+
+          <div class="platform-box">
+            <h3>على أجهزة الأندرويد (Android)</h3>
+            <ol class="install-steps">
+              <li>افتح الرابط في متصفح <strong>Chrome</strong> على هاتفك أو التابلت.</li>
+              <li>اضغط زر <strong>تثبيت التطبيق (Install App)</strong> أو من قائمة النقاط الثلاث ⋮ اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.</li>
+              <li>يتثبت كحزمة WebAPK أصلية تفتح الاستوديو والملفات وتعمل أوفلاين بالمحرك المحلي.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Alert Banner -->
+  <div id="toast-alert" class="toast-alert" role="alert" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

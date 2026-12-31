@@ -1,0 +1,14 @@
+{
+  "appId": "com.a3eyn.mediastudio",
+  "appName": "A3EYN ضغط الميديا",
+  "webDir": "public",
+  "backgroundColor": "#0B1424",
+  "ios": {
+    "contentInset": "automatic",
+    "preferredContentMode": "recommended"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#0B1424"
+  }
+}

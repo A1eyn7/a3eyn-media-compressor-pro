@@ -1,0 +1,45 @@
+# Dependencies & runtime caches
+node_modules/
+.env*
+tmp/
+dist/
+*.log
+.DS_Store
+
+# Home workspace system dotfiles (prevent staging VM shell files)
+.android/
+.bun/
+.cache/
+.config/
+.gemini/
+.gradle/
+.local/
+.npm/
+.nvm/
+.pki/
+.ssh/
+.bash_history
+.bash_logout
+.bashrc
+.gitconfig
+.lesshst
+.profile
+.viminfo
+upload/
+
+# Generated vendor WASM & large test samples (rebuilt via npm run build:web)
+public/vendor/
+public/samples/
+
+# Android build outputs & generated Capacitor web bundle
+android/app/src/main/assets/public/
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+*.idsig

@@ -1,0 +1,29 @@
+{
+  "id": "/",
+  "name": "A3EYN ستوديو ضغط الفيديو والصور بدون فقدان الدقة",
+  "short_name": "A3EYN ضغط",
+  "description": "ضغط ذكي لحجم الفيديوهات والصور بدون فقدان الدقة البصرية لبرامج المونتاج (Premiere, DaVinci, CapCut, LumaFusion) وأدوات الذكاء الاصطناعي مثل Google Flow.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1424",
+  "theme_color": "#14243D",
+  "categories": ["photo", "video", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
